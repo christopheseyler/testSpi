@@ -1,0 +1,15 @@
+{
+  "name": "CLI",
+  "version": "1.0.0",
+  "keywords": "cli, parser, command, line, interface",
+  "description": "Add a command line interface to your project the easy way",
+  
+  "authors": [{
+    "name": "Christophe SEYLER",
+    "email": "christophe.seyler@gmai.com",
+    
+  }],
+  "frameworks": "arduino",
+  "platforms": "*",
+  "headers": "CLI.h"
+}
