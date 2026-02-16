@@ -1,9 +1,8 @@
 #pragma once
 
-#include <Arduino.h>
-#include "Console.h"
+#include "ConsoleStream.h"
 
-class ConsoleArduino : public Console
+class ConsoleArduino : public ConsoleStream
 {
 public:
     ConsoleArduino() = default;

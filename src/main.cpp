@@ -1,6 +1,9 @@
+#ifdef ARDUINO
+
 #include <Arduino.h>
 #include <CLI.h>
 #include <ConsoleArduino.h>
+#include "CmdHandlers_TestsRunner.h"
 #include <memory>
 
 
@@ -9,15 +12,40 @@ using libcli::CLI;
 
 ConsoleArduino console;
 CLI cli(console);
+tests_runner::TestsRunner tests_runner;
+tests_runner::CmdHandlers_TestsRunner cmd_handlers_tests_runner(tests_runner);
 
+
+
+
+void cmd_handler_test(cmd_handler::CmdHandler::CmdContext &cmd_context)
+{
+    cmd_context.status = cmd_handler::CmdHandler::CmdStatus::Ok;
+    cmd_context.answer = "Test command executed successfully";
+}
+
+void register_application_commands()
+{
+    cli.register_command("test", cmd_handler_test);
+    cli.register_command("testcase_list", [](cmd_handler::CmdHandler::CmdContext &ctx){ cmd_handlers_tests_runner.cmd_handler_list(ctx); });
+    cli.register_command("testcase_select", [](cmd_handler::CmdHandler::CmdContext &ctx){ cmd_handlers_tests_runner.cmd_handler_select(ctx); });
+    cli.register_command("testcase_run", [](cmd_handler::CmdHandler::CmdContext &ctx){ cmd_handlers_tests_runner.cmd_handler_run(ctx); });
+    cli.register_command("testcase_result", [](cmd_handler::CmdHandler::CmdContext &ctx){ cmd_handlers_tests_runner.cmd_handler_result(ctx); });
+    
+
+}   
 
 void setup() {
     // Enable Serial connection at given baud rate
 
+    register_application_commands();
+
     console.begin(115200);
 
+    Serial.println();
+    Serial.println("Hello World!");
+
     cli.set_prompt("\r\ncli> ");
-    cli.set_answer_prefix("\r\n");
     cli.echo(true);
     cli.start();
     
@@ -106,4 +134,20 @@ void loop() {
     }
 }
 
+#endif
+#else
+
+#include <gtest/gtest.h>
+int main(int argc, char **argv)
+{
+    ::testing::InitGoogleTest(&argc, argv);
+    // if you plan to use GMock, replace the line above with
+    // ::testing::InitGoogleMock(&argc, argv);
+
+    if (RUN_ALL_TESTS())
+    ;
+
+    // Always return zero-code and allow PlatformIO to parse results
+    return 0;
+}
 #endif

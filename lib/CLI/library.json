@@ -6,10 +6,10 @@
   
   "authors": [{
     "name": "Christophe SEYLER",
-    "email": "christophe.seyler@gmai.com",
+    "email": "christophe.seyler@gmai.com"
     
   }],
   "frameworks": "arduino",
   "platforms": "*",
-  "headers": "CLI.h"
+  "headers": "CLI.h CmdHandler.h CmdContext.h",
 }
